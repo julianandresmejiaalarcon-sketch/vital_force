@@ -1,0 +1,684 @@
+<<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vital Force | Shilajit Puro - Energía, Salud y Bienestar</title>
+
+    <!-- FAVICON -->
+    <link rel="icon" type="image/jpeg" href="assets/eagle_vita_force.jpeg">
+    <link rel="apple-touch-icon" href="assets/eagle_vita_force.jpeg">
+
+    <!-- FUENTE MERRIWEATHER -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        :root {
+            --bg-black: #050505;
+            --bg-card: #0e0e0e;
+            --gold-gradient: linear-gradient(135deg, #BF953F 0%, #FCF6BA 25%, #B38728 50%, #FBF5B7 75%, #AA771C 100%);
+            --gold-solid: #D4AF37;
+            --text-light: #e6e0d4;
+            --font-main: 'Merriweather', Georgia, serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: var(--text-light);
+            font-family: var(--font-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        img, svg {
+            display: block;
+            max-width: 100%;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* TEXTO CON GRADIENTE DORADO DEL LOGO */
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: var(--gold-solid);
+            font-weight: 700;
+        }
+
+        /* NAVBAR */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: rgba(5, 5, 5, 0.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+            padding: 12px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+        }
+
+        .nav-logo {
+            width: 44px;
+            height: 44px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .brand-name {
+            font-size: 1.15rem;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .nav-links a {
+    background: linear-gradient(135deg, #BF953F 0%, #FCF6BA 45%, #B38728 70%, #FBF5B7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: filter 0.25s ease, transform 0.25s ease;
+}
+
+.nav-links a svg {
+    stroke: #D4AF37;
+    transition: stroke 0.25s ease, filter 0.25s ease;
+}
+
+.nav-links a:hover {
+    filter: brightness(1.2) drop-shadow(0 0 6px rgba(252, 246, 186, 0.45));
+}
+
+.nav-links a:hover svg {
+    stroke: #FCF6BA;
+}
+
+        /* HERO */
+        .hero {
+            padding: 56px 0 72px;
+            background: radial-gradient(circle at 80% 35%, rgba(191, 149, 63, 0.14), transparent 60%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 5px 12px;
+            font-size: 0.72rem;
+            letter-spacing: 1.5px;
+            border: 1px solid #B38728;
+            color: #FCF6BA;
+            border-radius: 4px;
+            margin-bottom: 16px;
+        }
+
+        .hero-title {
+            font-size: 2.6rem;
+            line-height: 1.22;
+            margin-bottom: 18px;
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: #cfc8b8;
+            font-weight: 300;
+            margin-bottom: 28px;
+        }
+
+        .hero-frame {
+            border-radius: 14px;
+            padding: 3px;
+            background: var(--gold-gradient);
+            box-shadow: 0 12px 36px rgba(212, 175, 55, 0.18);
+        }
+
+        .hero-img {
+            width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+
+        /* BOTONES WHATSAPP + EFECTO BRILLO DE INICIO A FIN */
+        .cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-wa,
+        .btn-wa-outline {
+            position: relative;
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px 24px;
+            font-family: var(--font-main);
+            font-size: 0.88rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-decoration: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .btn-wa {
+            background: var(--gold-gradient);
+            color: #050505;
+            border: none;
+        }
+
+        .btn-wa-outline {
+            background-color: #0b0b0b;
+            color: #FCF6BA;
+            border: 1.5px solid #D4AF37;
+        }
+
+        .btn-wa:hover,
+        .btn-wa-outline:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px rgba(252, 246, 186, 0.3);
+        }
+
+        .shiny-btn::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -130%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.25) 30%,
+                rgba(255, 255, 255, 0.95) 50%,
+                rgba(255, 255, 255, 0.25) 70%,
+                transparent 100%
+            );
+            transform: skewX(-24deg);
+            pointer-events: none;
+        }
+
+        .shiny-btn.shine-active::before {
+            animation: sweepShine 0.65s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+        }
+
+        @keyframes sweepShine {
+            0% { left: -130%; }
+            100% { left: 165%; }
+        }
+
+        /* ÁGUILA DORADA CON OJOS ILUMINADOS AL SCROLL */
+        .eagle-section {
+            padding: 72px 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.16);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.08), #050505 70%);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .section-desc {
+            color: #b5ae9e;
+            font-size: 0.95rem;
+            margin-bottom: 28px;
+        }
+
+        .eagle-box {
+            max-width: 560px;
+            margin: 0 auto;
+        }
+
+        #golden-eagle {
+            width: 100%;
+            height: auto;
+        }
+
+        .eagle-eye {
+            transition: fill 0.12s ease, opacity 0.12s ease;
+        }
+
+        .scroll-indicator {
+            margin-top: 12px;
+            font-size: 0.88rem;
+        }
+
+        /* PROPIEDADES */
+        .properties-section {
+            padding: 76px 0;
+            text-align: center;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin-top: 36px;
+        }
+
+        .prop-card {
+            background-color: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            border-radius: 12px;
+            padding: 24px 18px;
+            text-align: left;
+        }
+
+        .card-icon {
+            font-size: 1.7rem;
+            margin-bottom: 10px;
+        }
+
+        .prop-card h3 {
+            font-size: 1.08rem;
+            margin-bottom: 10px;
+        }
+
+        .prop-card p {
+            font-size: 0.88rem;
+            color: #bdb6a6;
+            font-weight: 300;
+        }
+
+        .bottom-cta {
+            margin-top: 56px;
+            padding: 36px 20px;
+            border-radius: 12px;
+            border: 1px solid rgba(212, 175, 55, 0.28);
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .bottom-cta h3 {
+            font-size: 1.35rem;
+            margin-bottom: 18px;
+        }
+
+        .center-cta {
+            justify-content: center;
+        }
+
+        /* FOOTER */
+        .footer {
+            padding: 36px 0;
+            text-align: center;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .footer-logo {
+            width: 52px;
+            height: 52px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin: 0 auto 10px;
+        }
+
+        .copyright {
+            font-size: 0.78rem;
+            color: #7c766a;
+            margin-top: 6px;
+        }
+
+        /* =========================================================
+           MEDIA QUERIES: TABLET, ANDROID E iOS
+           ========================================================= */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 32px;
+            }
+
+            .cta-group {
+                justify-content: center;
+            }
+
+            .hero-title {
+                font-size: 2.15rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 767px) {
+           .nav-content {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .nav-links {
+        display: flex !important;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.78rem;
+    }
+
+    .nav-links a {
+        display: inline-flex;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+            .hero {
+                padding: 36px 0 52px;
+            }
+
+            .hero-title {
+                font-size: 1.65rem;
+            }
+
+            .hero-subtitle {
+                font-size: 0.92rem;
+            }
+
+            .section-title {
+                font-size: 1.45rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-group {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn-wa,
+            .btn-wa-outline {
+                width: 100%;
+                padding: 15px 16px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .hero-title {
+                font-size: 1.4rem;
+            }
+
+            .brand-name {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="container nav-content">
+            <a href="#" class="brand">
+                <!-- LOGO -->
+                <img src="assets/eagle_vita_force.jpeg" alt="Logo Vital Force" class="nav-logo">
+                <span class="gold-text brand-name">VITAL FORCE</span>
+            </a>
+            <nav class="nav-links">
+                <a href="https://www.instagram.com/vitalforcejl?dmpr=MTAxOHhmbDBhNnpwMg==" target="_blank" rel="noopener noreferrer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 5px;">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>Instagram
+                </a>
+                <a href="https://www.facebook.com/share/1TxQYjV72X/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 5px;">
+                        <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                    </svg>Facebook
+                </a>
+                <a href="https://vt.tiktok.com/ZSsEvRsu6/" target="_blank" rel="noopener noreferrer">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 5px;">
+                        <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+                    </svg>TikTok
+                </a>
+            </nav>
+            
+        </div>
+    </header>
+
+    <section id="producto" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <span class="badge">100% PURO DE ALTA MONTAÑA</span>
+                <h1 class="gold-text hero-title">Despierta tu Energía Ancestral</h1>
+                <p class="hero-subtitle">
+                    <strong>Vital Force Shilajit</strong> es una resina mineral pura recolectada en las cumbres más altas para potenciar tu energía, salud y bienestar diario.
+                </p>
+
+                <!-- enlace a WhatsApp -->
+                <div class="cta-group">
+                    <a href="https://wa.me/573336449149?text=Hola%20Vital%20Force,%20quiero%20COMPRAR%20AHORA%20mi%20Shilajit."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-wa shiny-btn"
+                       data-wa-url="https://wa.me/573336449149?text=Hola%20Vital%20Force,%20quiero%20COMPRAR%20AHORA%20mi%20Shilajit.">
+                        COMPRAR AHORA
+                    </a>
+
+                    <a href="https://wa.me/573336449149?text=Hola%20Vital%20Force,%20quiero%20M%C3%81S%20INFORMACI%C3%93N%20sobre%20el%20Shilajit."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-wa-outline shiny-btn"
+                       data-wa-url="https://wa.me/573336449149?text=Hola%20Vital%20Force,%20quiero%20M%C3%81S%20INFORMACI%C3%93N%20sobre%20el%20Shilajit.">
+                        MÁS INFORMACIÓN
+                    </a>
+                </div>
+            </div>
+
+            <!-- PORTADA / PRODUCTO -->
+            <div class="hero-frame">
+                <img src="assets/product_v_f.jpeg" alt="Shilajit Vital Force - Energía, Salud y Bienestar" class="hero-img">
+            </div>
+        </div>
+    </section>
+
+    <section id="emblema" class="eagle-section">
+        <div class="container">
+            <h2 class="gold-text section-title">SALUD - BIENESTAR - ENERGIA MILENARIA</h2>
+            <p class="section-desc">Encuéntra tu equilibrio y vive con más vitalidad, calma y propósito </p>
+
+            <!-- CONTENEDOR DEL SVG INTERACTIVO -->
+            <div class="eagle-box" style="position: relative; display: inline-block; max-width: 100%; line-height: 0;">
+                <img src="assets/eagle_imponente.jpeg" alt="Águila Dorada Vital Force" style="display: block; width: 100%; max-width: 680px; height: auto; border-radius: 12px;">
+
+                <!-- Ojo Izquierdo -->
+                <span class="eagle-eye" style="position: absolute; top: 37.4%; left: 48.2%; width: 7px; height: 4px; border-radius: 50%; transform: translate(-50%, -50%) rotate(12deg); background-color: rgb(255, 215, 0); box-shadow: 0 0 8px 2px currentColor; pointer-events: none;"></span>
+
+                <!-- Ojo Derecho -->
+                <span class="eagle-eye" style="position: absolute; top: 37.4%; left: 51.8%; width: 7px; height: 4px; border-radius: 50%; transform: translate(-50%, -50%) rotate(-12deg); background-color: rgb(255, 215, 0); box-shadow: 0 0 8px 2px currentColor; pointer-events: none;"></span>
+            </div>
+            </div>
+            <!-- Indicador de scroll -->
+            <div class="scroll-indicator">
+                <span id="eye-status-text" class="gold-text">Intensidad de Energía: 0%</span>
+            </div>
+        </div>
+    </section>
+            </section>
+            
+
+    <section id="propiedades" class="properties-section">
+        <div class="container">
+            <h2 class="gold-text section-title">Propiedades del Shilajit</h2>
+            <p class="section-desc">Minerales traza y ácido fúlvico en su forma más pura.</p>
+
+            <div class="cards-grid">
+                <div class="prop-card">
+                    <div class="card-icon gold-text">⚡</div>
+                    <h3 class="gold-text">Energía Sostenida</h3>
+                    <p>Apoya la producción de energía celular sin picos bruscos ni caídas posteriores.</p>
+                </div>
+                <div class="prop-card">
+                    <div class="card-icon gold-text">🧠</div>
+                    <h3 class="gold-text">Claridad Mental</h3>
+                    <p>El ácido fúlvico favorece el enfoque, la memoria y el rendimiento cognitivo.</p>
+                </div>
+                <div class="prop-card">
+                    <div class="card-icon gold-text">🛡️</div>
+                    <h3 class="gold-text">Vitalidad y Defensa</h3>
+                    <p>Aporta compuestos antioxidantes y minerales esenciales para tu bienestar general.</p>
+                </div>
+                <div class="prop-card">
+                    <div class="card-icon gold-text">⛰️</div>
+                    <h3 class="gold-text">Alta Biodisponibilidad</h3>
+                    <p>Facilita el transporte de nutrientes para una mejor asimilación diaria.</p>
+                </div>
+            </div>
+
+            <div class="bottom-cta">
+                <h3 class="gold-text">Pide tu Vital Force Shilajit por WhatsApp</h3>
+                <div class="cta-group center-cta">
+                    <a href="https://wa.me/573000000000?text=Hola%20Vital%20Force,%20quiero%20COMPRAR%20AHORA%20mi%20Shilajit."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-wa shiny-btn"
+                       data-wa-url="https://wa.me/573000000000?text=Hola%20Vital%20Force,%20quiero%20COMPRAR%20AHORA%20mi%20Shilajit.">
+                        COMPRAR AHORA
+                    </a>
+                    <a href="https://wa.me/573000000000?text=Hola%20Vital%20Force,%20quiero%20M%C3%81S%20INFORMACI%C3%93N%20sobre%20el%20Shilajit."
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="btn-wa-outline shiny-btn"
+                       data-wa-url="https://wa.me/573336449149?text=Hola%20Vital%20Force,%20quiero%20M%C3%81S%20INFORMACI%C3%93N%20sobre%20el%20Shilajit.">
+                        MÁS INFORMACIÓN
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <img src="assets/eagle_vita_force.jpeg" alt="Logo Vital Force" class="footer-logo">
+            <p class="gold-text">VITAL FORCE — Energía • Salud • Bienestar</p>
+            <p class="copyright">© 2026 Vital Force Shilajit. Derechos reservados. Cásper</p>
+        </div>
+    </footer>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const eagleSection = document.getElementById("emblema");
+        const eagleEyes = document.querySelectorAll(".eagle-eye");
+        const eyeGlowBlur = document.querySelector("#eyeGlow feGaussianBlur");
+        const statusText = document.getElementById("eye-status-text");
+
+        function iluminarOjosAlScroll() {
+            if (!eagleSection || eagleEyes.length === 0) return;
+
+            const rect = eagleSection.getBoundingClientRect();
+            const altoVentana = window.innerHeight || document.documentElement.clientHeight;
+
+            // Inicia cuando la sección entra por abajo y completa el 100% al llegar hacia el centro/arriba
+            // Recorrido más largo y gradual: empieza al 80% de la pantalla y se estira con el alto de la sección
+        const inicio = altoVentana * 0.80;
+        const distanciaTotal = altoVentana * 0.65 + rect.height * 0.45;
+
+        let progreso = (inicio - rect.top) / distanciaTotal;
+        progreso = Math.max(0, Math.min(1, progreso));
+
+            // Color dorado apagado (#3a2c0c) -> blanco dorado brillante (#fffdf0)
+            // Amarillo (255, 215, 0) -> Rojo (255, 25, 0)
+            const r = 255;
+            const g = Math.round(215 + (25 - 215) * progreso);
+            const b = 0;
+            eagleEyes.forEach(function (ojo) {
+                const colorRgb = `rgb(${r}, ${g}, ${b})`;
+                ojo.style.backgroundColor = colorRgb;
+                ojo.style.color = colorRgb;
+                ojo.style.opacity = (0.45 + progreso * 0.55).toFixed(2);
+                const escala = (0.85 + progreso * 0.45).toFixed(2);
+                const angulo = ojo.style.transform.includes("-12deg") ? "-12deg" : "12deg";
+                ojo.style.transform = `translate(-50%, -50%) rotate(${angulo}) scale(${escala})`;
+            });
+
+            if (eyeGlowBlur) {
+                const resplandor = 2 + progreso * 14;
+                eyeGlowBlur.setAttribute("stdDeviation", resplandor.toFixed(1));
+            }
+
+            if (statusText) {
+                statusText.textContent = `Intensidad de Energía: ${Math.round(progreso * 100)}%`;
+            }
+        }
+
+        window.addEventListener("scroll", iluminarOjosAlScroll, { passive: true });
+        window.addEventListener("resize", iluminarOjosAlScroll, { passive: true });
+        iluminarOjosAlScroll();
+
+        // Efecto de brillo al hacer clic en los botones de WhatsApp
+        document.querySelectorAll(".shiny-btn").forEach(function (boton) {
+            boton.addEventListener("click", function (evento) {
+                evento.preventDefault();
+                const url = this.getAttribute("data-wa-url") || this.getAttribute("href");
+
+                this.classList.remove("shine-active");
+                void this.offsetWidth;
+                this.classList.add("shine-active");
+
+                setTimeout(function () {
+                    if (url) window.open(url, "_blank", "noopener,noreferrer");
+                }, 480);
+            });
+        });
+    });
+</script>
+</body>
+</html>
